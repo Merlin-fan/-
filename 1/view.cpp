@@ -6,10 +6,11 @@ using namespace std;
 void View::displayBoard(Model& model)
 {
     cout << endl;
+    cout << "   0   1   2" << endl;
 
     for (int i = 0; i < 3; i++)
     {
-        cout << " ";
+        cout << i << " ";
 
         for (int j = 0; j < 3; j++)
         {
@@ -22,7 +23,7 @@ void View::displayBoard(Model& model)
         cout << endl;
 
         if (i < 2)
-            cout << "---+---+---" << endl;
+            cout << "  ---+---+---" << endl;
     }
 
     cout << endl;

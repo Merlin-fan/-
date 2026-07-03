@@ -1,5 +1,4 @@
 #pragma once
-using namespace std;
 
 class Model
 {
@@ -7,6 +6,7 @@ private:
     char board[3][3];
 
 public:
+
     Model();
 
     void initializeBoard();
@@ -19,4 +19,5 @@ public:
 
     char getCell(int row, int col);
 
+    bool aiMove(char player);
 };

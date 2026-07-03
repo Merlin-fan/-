@@ -1,8 +1,11 @@
 #include "Model.h"
+#include <cstdlib>
+#include <ctime>
 
 Model::Model()
 {
     initializeBoard();
+    srand((unsigned)time(NULL));
 }
 
 void Model::initializeBoard()
@@ -23,6 +26,7 @@ bool Model::makeMove(int row, int col, char player)
         board[row][col] = player;
         return true;
     }
+
     return false;
 }
 
@@ -71,4 +75,21 @@ bool Model::checkDraw()
     }
 
     return true;
+}
+
+bool Model::aiMove(char player)
+{
+    while (true)
+    {
+        int row = rand() % 3;
+        int col = rand() % 3;
+
+        if (board[row][col] == ' ')
+        {
+            board[row][col] = player;
+            return true;
+        }
+    }
+
+    return false;
 }
